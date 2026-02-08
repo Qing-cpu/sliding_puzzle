@@ -1,11 +1,22 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sliding_puzzle/tools/sound/sound_tools.dart';
-
+enum SquareWidgetState{
+  def,
+  move,
+  start,
+  find,
+  ok,
+}
 /// 滑块数据类
 class SquareModel {
   SquareModel({required this.squareImageAsset, required this.id});
 
   bool? needMove;
+
+  // SquareWidgetState squareWidgetState = SquareWidgetState.def;
+  ValueNotifier<SquareWidgetState> squareWidgetState = ValueNotifier(SquareWidgetState.start);
+
 
   static int nullSquareId = -1;
 
@@ -18,8 +29,6 @@ class SquareModel {
   bool get isNullSquare => nullSquareId == id;
 
   bool? _squareIndexIsProper;
-
-  ValueKey<int>? needShow;
 
   bool get squareIndexIsProper => id == locationID;
 

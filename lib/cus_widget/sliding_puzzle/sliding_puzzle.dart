@@ -113,15 +113,8 @@ class _SlidingPuzzleState extends State<SlidingPuzzle> with SingleTickerProvider
 
   void _onTapSquare(SquareModel square) {
     if (slidingPuzzleController.needFind.value) {
-      final targetSquares = widget.slidingPuzzleController.getFind(square.id);
-      setState(() {
-        targetSquares.needShow = ValueKey(targetSquares.id);
-        Future.delayed(const Duration(milliseconds: 100)).then((_) {
-          setState(() {
-            targetSquares.needShow = null;
-          });
-        });
-      });
+      final targetSquares = widget.slidingPuzzleController.getTargetSquareModel(square);
+      targetSquares.squareWidgetState.value = SquareWidgetState.find;
       slidingPuzzleController.needFind.value = false;
       return;
     }
@@ -137,7 +130,9 @@ class _SlidingPuzzleState extends State<SlidingPuzzle> with SingleTickerProvider
 
   void _onEnd() {
     widget.slidingPuzzleController.endPlay();
-    setState(() => _animationController.value = 0);
+    setState(() {
+      _animationController.value = 0;
+    });
   }
 
   Duration duration = const Duration(milliseconds: 0);
@@ -150,7 +145,6 @@ class _SlidingPuzzleState extends State<SlidingPuzzle> with SingleTickerProvider
   }
 
   Widget buildPuzzleWidget(SquareModel square) => GestureDetector(
-    key: square.needShow,
     onTapDown: (_) => _onTapSquare(square),
     child:
         square.isNullSquare
@@ -163,7 +157,27 @@ class _SlidingPuzzleState extends State<SlidingPuzzle> with SingleTickerProvider
                 width: slidingPuzzleController.squareWidth,
                 duration: const Duration(milliseconds: 320),
                 curve: Curves.easeInOut,
-                child: slidingPuzzleController.buildSquareWidget(num: square.id + 1, isOk: square.squareIndexIsProper),
+                child: ValueListenableBuilder(
+                  valueListenable: square.squareWidgetState,
+                  builder: (context, value, _) {
+                    return switch (value) {
+                      SquareWidgetState.def => slidingPuzzleController.buildDefSquareWidgetCallback(id: square.id, onAnimatorEnd: null),
+                      SquareWidgetState.move => slidingPuzzleController.buildOnMove(
+                        id: square.id,
+                        onAnimatorEnd: () => square.squareWidgetState.value = SquareWidgetState.def,
+                      ),
+                      SquareWidgetState.start => slidingPuzzleController.buildOnStart(
+                        id: square.id,
+                        onAnimatorEnd: () => square.squareWidgetState.value = SquareWidgetState.def,
+                      ),
+                      SquareWidgetState.ok => slidingPuzzleController.buildOnIsOK(id: square.id, onAnimatorEnd: null),
+                      SquareWidgetState.find => slidingPuzzleController.buildFind(
+                        id: square.id,
+                        onAnimatorEnd: () => square.squareWidgetState.value = SquareWidgetState.def,
+                      ),
+                    };
+                  },
+                ),
               ),
             ),
   );

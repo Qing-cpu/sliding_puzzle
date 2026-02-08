@@ -8,20 +8,28 @@ import 'package:sliding_puzzle/tools/levels/levels.dart';
 
 import '../../../tools/sound/sound_tools.dart';
 
-typedef BuildSquareWidgetCallback = Widget Function({required int num, bool? isOk, bool? hasTweenColor});
+typedef BuildSquareWidgetCallback = Widget Function({required int id, Duration? time, VoidCallback? onAnimatorEnd});
 
 class SlidingPuzzleController {
   SlidingPuzzleController({
     this.levelIndex,
     this.size,
-    required this.buildSquareWidget,
+    required this.buildDefSquareWidgetCallback,
+    required this.buildOnStart,
+    required this.buildOnMove,
+    required this.buildOnIsOK,
     required this.onCompletedCallback,
+    required this.buildFind,
     required this.onStart,
     required this.width,
   });
 
   double width;
-  final BuildSquareWidgetCallback buildSquareWidget;
+  final BuildSquareWidgetCallback buildDefSquareWidgetCallback;
+  final BuildSquareWidgetCallback buildOnStart;
+  final BuildSquareWidgetCallback buildOnMove;
+  final BuildSquareWidgetCallback buildOnIsOK;
+  final BuildSquareWidgetCallback buildFind;
   final void Function()? onCompletedCallback;
   final VoidCallback onStart;
   int? size;
@@ -216,7 +224,13 @@ class SlidingPuzzleController {
     for (var list in squaresTwoDList.indexed) {
       for (var qI in list.$2.indexed) {
         qI.$2.locationID = list.$1 * _size + qI.$1;
-        qI.$2.squareIndexIsProper = qI.$2.id == list.$1 * _size + qI.$1;
+        if (qI.$2.id == list.$1 * _size + qI.$1) {
+          qI.$2.squareIndexIsProper = true;
+          qI.$2.squareWidgetState.value = SquareWidgetState.ok;
+        } else {
+          qI.$2.squareIndexIsProper = false;
+          qI.$2.squareWidgetState.value = SquareWidgetState.def;
+        }
       }
     }
   }
@@ -329,19 +343,19 @@ class SlidingPuzzleController {
 
   int? _id;
 
-  SquareModel getFind(int id) {
+  void showFind(int id) {
+    final sm = getSquareModelById(id);
+    sm.squareWidgetState.value = SquareWidgetState.find;
+  }
+
+  SquareModel getSquareModelById(int id) {
     var si = getSquareIndex(id);
     var y = si!.$1;
     var x = si.$2;
-    final needShowID = squaresTwoDList[y][x].locationID;
-
-    si = getSquareIndex(needShowID);
-    y = si!.$1;
-    x = si.$2;
-
-    // 要找的方块
     return squaresTwoDList[y][x];
   }
+
+  SquareModel getTargetSquareModel(SquareModel square) => getSquareModelById(square.locationID);
 
   void playSquareAni(int id) {
     _id = id;
@@ -355,6 +369,7 @@ class SlidingPuzzleController {
     var dy = ny - y;
     while (dx != 0) {
       squaresTwoDList[y][nx - dx].needMove = true;
+      squaresTwoDList[y][nx - dx].squareWidgetState.value = SquareWidgetState.move;
       if (dx > 0) {
         dx--;
       } else {
@@ -364,6 +379,7 @@ class SlidingPuzzleController {
 
     while (dy != 0) {
       squaresTwoDList[ny - dy][x].needMove = true;
+      squaresTwoDList[y][nx - dx].squareWidgetState.value = SquareWidgetState.move;
       if (dy > 0) {
         dy--;
       } else {
@@ -372,7 +388,7 @@ class SlidingPuzzleController {
     }
   }
 
-  bool get needMove => squaresTwoDList.any((list) => list.any((s) => s.needMove == true));
+  // bool get needMove => squaresTwoDList.any((list) => list.any((s) => s.needMove == true));
 
   void endPlay() {
     if (_id != null) {

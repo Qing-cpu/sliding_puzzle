@@ -222,7 +222,11 @@ class PageViewItemWidget extends StatefulWidget {
 
 class _PageViewItemWidgetState extends State<PageViewItemWidget> {
   late final SlidingPuzzleController _slidingPuzzleController = SlidingPuzzleController(
-    buildSquareWidget: buildNumWidget,
+    buildDefSquareWidgetCallback: buildDefNumWidget,
+    buildFind: buildFindNumWidget,
+    buildOnIsOK: buildIsOkNumWidget,
+    buildOnMove: buildMoveNumWidget,
+    buildOnStart: buildMoveNumWidget,
     onCompletedCallback: widget.onCompletedCallback,
     onStart: () {},
     width: 300,
@@ -243,44 +247,136 @@ class _PageViewItemWidgetState extends State<PageViewItemWidget> {
     super.dispose(); //
   }
 
-  Widget buildNumWidget({required int num, bool? isOk, bool? hasTweenColor}) {
-    return TweenAnimationBuilder(
-      duration: Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-      tween: ColorTween(begin: Color(0xFD5FB9ED), end: Color(0x3D09ACAC)),
-      builder:
-          (BuildContext context, Color? value, Widget? child) => Container(
-            alignment: Alignment.center,
-            margin: EdgeInsets.all(1.5),
-            decoration: BoxDecoration(
-              // color: value,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [value ?? Color(0x3D09ACAC), Color(0x3D030D57)],
-              ),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white12, width: 1.5),
-            ),
-            child: child,
+
+  Widget buildDefNumWidget({required int id, Duration? time, VoidCallback? onAnimatorEnd}) => Container(
+    alignment: Alignment.center,
+    margin: EdgeInsets.all(1.5),
+    decoration: BoxDecoration(
+      // color: value,
+      gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0x3D09ACAC), Color(0x3D030D57)]),
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: Colors.white12, width: 1.5),
+    ),
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final fontSize = id > 99 ? c.maxWidth / 3 : c.maxWidth / 2;
+        return Text(
+          '$id',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            shadows: [Shadow(color: Colors.black87, offset: Offset(1, 1), blurRadius: 16)],
+            fontWeight: FontWeight.bold,
+            fontSize: fontSize,
+            color: Colors.white,
           ),
-      child: LayoutBuilder(
-        builder: (context, c) {
-          final fontSize = num > 99 ? c.maxWidth / 3 : c.maxWidth / 2;
-          return Text(
-            '$num',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              shadows: [Shadow(color: isOk ?? false ? Color(0xF5FF4470) : Colors.black87, offset: Offset(1, 1), blurRadius: 16)],
-              fontWeight: FontWeight.bold,
-              fontSize: fontSize,
-              color: Colors.white,
+        );
+      },
+    ),
+  );
+
+  Widget buildMoveNumWidget({required int id, Duration? time, VoidCallback? onAnimatorEnd}) => TweenAnimationBuilder(
+    duration: Duration(milliseconds: 300),
+    curve: Curves.easeInOut,
+    onEnd: onAnimatorEnd,
+    tween: ColorTween(begin: Color(0xCD70FFFF),
+        end: Color(0x3D09ACAC)),
+    builder:
+        (BuildContext context, Color? value, Widget? child) => Container(
+          alignment: Alignment.center,
+          margin: EdgeInsets.all(1.5),
+          decoration: BoxDecoration(
+            // color: value,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [value ?? Color(0x3D09ACAC), Color(0x3D030D57)],
             ),
-          );
-        },
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.white12, width: 1.5),
+          ),
+          child: child,
+        ),
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final fontSize = id > 99 ? c.maxWidth / 3 : c.maxWidth / 2;
+        return Text(
+          '$id',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            shadows: [Shadow(color: Colors.black87, offset: Offset(1, 1), blurRadius: 16)],
+            fontWeight: FontWeight.bold,
+            fontSize: fontSize,
+            color: Colors.white,
+          ),
+        );
+      },
+    ),
+  );
+  Widget buildFindNumWidget({required int id, Duration? time, VoidCallback? onAnimatorEnd}) => TweenAnimationBuilder(
+    duration: Duration(milliseconds: 900),
+    curve: Curves.easeInOut,
+    onEnd: onAnimatorEnd,
+    tween: ColorTween(begin: Color(0xFFFF8903),
+        end: Color(0xFF673700)),
+    builder:
+        (BuildContext context, Color? value, Widget? child) => Container(
+      alignment: Alignment.center,
+      margin: EdgeInsets.all(1.5),
+      decoration: BoxDecoration(
+        // color: value,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [value ?? Color(0x3D09ACAC), Color(0x3D030D57)],
+        ),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.white12, width: 1.5),
       ),
-    );
-  }
+      child: child,
+    ),
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final fontSize = id > 99 ? c.maxWidth / 3 : c.maxWidth / 2;
+        return Text(
+          '$id',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            shadows: [Shadow(color: Colors.black87, offset: Offset(1, 1), blurRadius: 16)],
+            fontWeight: FontWeight.bold,
+            fontSize: fontSize,
+            color: Colors.white,
+          ),
+        );
+      },
+    ),
+  );
+
+  Widget buildIsOkNumWidget({required int id, Duration? time, VoidCallback? onAnimatorEnd}) => Container(
+    alignment: Alignment.center,
+    margin: EdgeInsets.all(1.5),
+    decoration: BoxDecoration(
+      // color: value,
+      gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [ Color(0xDF001C60),
+        Color(0xD75A0606)]),
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: Colors.white12, width: 1.5),
+    ),
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final fontSize = id > 99 ? c.maxWidth / 3 : c.maxWidth / 2;
+        return Text(
+          '$id',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            shadows: [Shadow(color: Color(0xF5FF4470), offset: Offset(1, 1), blurRadius: 16)],
+            fontWeight: FontWeight.bold,
+            fontSize: fontSize,
+            color: Colors.white,
+          ),
+        );
+      },
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {

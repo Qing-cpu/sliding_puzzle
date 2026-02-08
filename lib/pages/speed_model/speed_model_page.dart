@@ -27,7 +27,11 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
   late final _slidingPuzzleController = SlidingPuzzleController(
     onStart: _timeProgressController.start,
     width: MediaQuery.of(context).size.width > 600 ? 600 : 288,
-    buildSquareWidget: buildNumWidget,
+    buildDefSquareWidgetCallback: buildDefNumWidget,
+    buildOnStart: buildNumWidget,
+    buildOnMove: buildNumWidget,
+    buildOnIsOK: buildNumWidget,
+    buildFind: buildNumWidget,
     onCompletedCallback: _onCompletion,
     size: 3,
   );
@@ -76,11 +80,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
   void _onGameOver() {
     () async {
       await gs.Leaderboards.submitScore(
-        score: gs.Score(
-          androidLeaderboardID: 'CgkI6bD4m_odEAIQAA',
-          iOSLeaderboardID: 'speed_model',
-          value: score,
-        ),
+        score: gs.Score(androidLeaderboardID: 'CgkI6bD4m_odEAIQAA', iOSLeaderboardID: 'speed_model', value: score),
       );
       GameAchievements.speedLeaderboardAchievements(score.toDouble());
     }();
@@ -98,10 +98,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
             playAgain: () {
               overlayEntry?.remove();
               overlayEntry = null;
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (BuildContext context) => SpeedModelPage()),
-              );
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (BuildContext context) => SpeedModelPage()));
             },
             exit: () {
               overlayEntry?.remove();
@@ -113,18 +110,17 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
     overlay.insert(overlayEntry!);
   }
 
-  Widget buildNumWidget({required int num, bool? isOk, bool? hasTweenColor}) {
+  //  // typedef BuildSquareWidgetCallback = Widget Function({required int id, Duration? time, VoidCallback? onAnimatorEnd});
+  Widget buildNumWidget({required int id, Duration? time, VoidCallback? onAnimatorEnd}) {
     return TweenAnimationBuilder(
       duration: Duration(seconds: 1),
       tween: ColorTween(begin: Color(0xffffffff), end: _colors[levelCount % _colors.length]),
-      builder:
-          (BuildContext context, Color? value, Widget? child) =>
-              Container(color: value, alignment: Alignment.center, child: child),
+      builder: (BuildContext context, Color? value, Widget? child) => Container(color: value, alignment: Alignment.center, child: child),
       child: LayoutBuilder(
         builder: (context, c) {
           final fontSize = c.maxWidth / 2;
           return Text(
-            '$num',
+            '$id',
             textAlign: TextAlign.center,
             style: TextStyle(
               shadows: [Shadow(color: Colors.black87, offset: Offset(1, 1), blurRadius: 12)],
@@ -137,6 +133,27 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
       ),
     );
   }
+
+
+  Widget buildDefNumWidget({required int id, Duration? time, VoidCallback? onAnimatorEnd}) => Container(
+    color: _colors[levelCount % _colors.length],
+    alignment: Alignment.center,
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final fontSize = c.maxWidth / 2;
+        return Text(
+          '$id',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            shadows: [Shadow(color: Colors.black87, offset: Offset(1, 1), blurRadius: 12)],
+            fontWeight: FontWeight.bold,
+            fontSize: fontSize,
+            color: Colors.white,
+          ),
+        );
+      },
+    ),
+  );
 
   List<Color> get _colors => [
     Color(0x3DFF0365),
@@ -176,12 +193,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
             child: Container(
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/images/bg3.webp'),
-                  fit: BoxFit.cover,
-                ),
-              ),
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage('assets/images/bg3.webp'), fit: BoxFit.cover)),
             ),
           ),
           Column(
@@ -216,13 +228,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
                                 icon: Icon(
                                   Icons.arrow_back,
                                   color: Color(0xFFF8F3F3),
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.black54,
-                                      blurRadius: 3,
-                                      offset: Offset(1.5, 1.5),
-                                    ),
-                                  ],
+                                  shadows: [Shadow(color: Colors.black54, blurRadius: 3, offset: Offset(1.5, 1.5))],
                                   size: 32,
                                 ),
                               ),
@@ -232,13 +238,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
                                   fontSize: fontSizeS + levelCount * 2,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.pinkAccent.shade200,
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.black54,
-                                      offset: Offset(2, 4),
-                                      blurRadius: 10,
-                                    ),
-                                  ],
+                                  shadows: [Shadow(color: Colors.black54, offset: Offset(2, 4), blurRadius: 10)],
                                 ),
                               ),
                               Opacity(
@@ -247,13 +247,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
                                   onPressed: null,
                                   icon: Icon(
                                     Icons.arrow_back,
-                                    shadows: [
-                                      Shadow(
-                                        color: Colors.black54,
-                                        blurRadius: 3,
-                                        offset: Offset(1.5, 1.5),
-                                      ),
-                                    ],
+                                    shadows: [Shadow(color: Colors.black54, blurRadius: 3, offset: Offset(1.5, 1.5))],
                                     size: 32,
                                   ),
                                 ),
@@ -288,11 +282,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
                       if (dw > 600 && dy > 900) {
                         size = 550;
                       }
-                      return SlidingPuzzle(
-                        width: size,
-                        height: size,
-                        slidingPuzzleController: _slidingPuzzleController,
-                      );
+                      return SlidingPuzzle(width: size, height: size, slidingPuzzleController: _slidingPuzzleController);
                     },
                   ),
                 ),
