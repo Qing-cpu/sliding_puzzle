@@ -7,6 +7,7 @@ import 'package:sliding_puzzle/cus_widget/glass_card.dart';
 import 'package:sliding_puzzle/tools/tools.dart';
 import 'package:sliding_puzzle/pages/speed_model/game_over_page.dart';
 
+import '../../cus_widget/sliding_puzzle/sliding_puzzle_controller.dart';
 import '../../tools/game_achievements.dart';
 
 class SpeedModelPage extends StatefulWidget {
@@ -25,7 +26,7 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
 
   late final _timeProgressController = TimeProgressController(_onGameOver, vsync: this);
   late final _slidingPuzzleController = SlidingPuzzleController(
-    onStart: _timeProgressController.start,
+    onStartCallback: _timeProgressController.start,
     width: MediaQuery.of(context).size.width > 600 ? 600 : 288,
     buildDefSquareWidgetCallback: buildDefNumWidget,
     buildOnStart: buildNumWidget,

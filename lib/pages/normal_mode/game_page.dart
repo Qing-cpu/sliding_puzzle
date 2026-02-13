@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:sliding_puzzle/cus_widget/float_widget_can_tap.dart';
 import 'package:sliding_puzzle/cus_widget/glass_card.dart';
 import 'package:sliding_puzzle/tools/game_achievements.dart';
+import '../../cus_widget/sliding_puzzle/sliding_puzzle_controller.dart';
 import 'image_help_page.dart';
 import 'time_out_failure_page.dart';
 import 'package:sliding_puzzle/cus_widget/cus_widget.dart';
@@ -48,7 +49,7 @@ class _GamePageState extends State<GamePage> with SingleTickerProviderStateMixin
     buildOnIsOK: _buildSquareWidget,
     buildOnMove: _buildSquareWidget,
     buildOnStart: _buildSquareWidget,
-    onStart: _timeProgressController.start,
+    onStartCallback: _timeProgressController.start,
     width: _isBig ? 600 : 288,
     levelIndex: _levelInfoIndex,
     onCompletedCallback: _onCompletedCallback,

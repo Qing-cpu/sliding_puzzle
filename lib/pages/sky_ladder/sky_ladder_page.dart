@@ -6,6 +6,7 @@ import 'package:games_services/games_services.dart' as gs;
 import 'package:sliding_puzzle/cus_widget/cus_widget.dart';
 import 'package:sliding_puzzle/tools/db_tools/db_tools.dart';
 
+import '../../cus_widget/sliding_puzzle/sliding_puzzle_controller.dart';
 import '../../tools/game_achievements.dart';
 
 class SkyLadderPage extends StatefulWidget {
@@ -228,7 +229,7 @@ class _PageViewItemWidgetState extends State<PageViewItemWidget> {
     buildOnMove: buildMoveNumWidget,
     buildOnStart: buildMoveNumWidget,
     onCompletedCallback: widget.onCompletedCallback,
-    onStart: () {},
+    onStartCallback: () {},
     width: 300,
     size: widget.size,
   )..s.value = 3;
