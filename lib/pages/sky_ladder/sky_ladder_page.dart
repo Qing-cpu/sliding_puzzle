@@ -224,6 +224,7 @@ class PageViewItemWidget extends StatefulWidget {
 class _PageViewItemWidgetState extends State<PageViewItemWidget> {
   late final SlidingPuzzleController _slidingPuzzleController = SlidingPuzzleController(
     buildDefSquareWidgetCallback: buildDefNumWidget,
+    enableShowOk: true, // 开启 OK 状态检查
     buildFind: buildFindNumWidget,
     buildOnIsOK: buildIsOkNumWidget,
     buildOnMove: buildMoveNumWidget,

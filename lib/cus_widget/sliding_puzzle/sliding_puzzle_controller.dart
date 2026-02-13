@@ -22,8 +22,12 @@ class SlidingPuzzleController extends ChangeNotifier {
     required this.onCompletedCallback,
     required this.buildFind,
     required this.onStartCallback,
+    this.enableShowOk = true, // 【新增】默认为 true (兼容 Sky 模式)
     required this.width,
   });
+
+  // Sky 模式传 true，极速模式传 false
+  final bool enableShowOk;
 
   // 外部传入的回调构建器
   final BuildSquareWidgetCallback buildDefSquareWidgetCallback;
@@ -190,7 +194,8 @@ class SlidingPuzzleController extends ChangeNotifier {
     gridMap.clear();
 
     // 2. 访问 getter 触发重新生成数据 (初始化为默认顺序)
-    final list = allSquaresList;
+    // 使用 _ 表示我们不需要使用返回值，仅仅是为了触发 getter 的副作用
+    final _ = allSquaresList;
 
     // 3. 执行洗牌
     shuffle();
@@ -203,7 +208,6 @@ class SlidingPuzzleController extends ChangeNotifier {
       onStartCallback();
     }
   }
-
   void next() {
     levelIndex = (levelIndex ?? 0) + 1;
     reSet();
@@ -214,86 +218,117 @@ class SlidingPuzzleController extends ChangeNotifier {
     allSquaresList.firstWhere((e) => e.id == id).squareWidgetState.value = SquareWidgetState.find;
   }
 
-  // 在 SlidingPuzzleController 类中
-
   void onTap(SquareModel square) {
+    // 1. 查找模式逻辑 (保持不变)
     if (needFind.value) {
       square.squareWidgetState.value = SquareWidgetState.find;
       needFind.value = false;
+      // 1秒后自动取消高亮
+      Future.delayed(const Duration(seconds: 1), () {
+        // 只有当前还是 find 状态才重置，防止覆盖了后续的操作
+        if (square.squareWidgetState.value == SquareWidgetState.find) {
+          square.squareWidgetState.value = SquareWidgetState.def;
+        }
+      });
       return;
     }
 
-    // 检查是否在同一行或同一列
+    // 2. 预判：检查是否可移动 (必须同行或同列)
     final tapPoint = square.locationPoint;
     final nullPoint = nullSquareModel.locationPoint;
 
-    // 如果不在同行同列，不能移动
     if (tapPoint.x != nullPoint.x && tapPoint.y != nullPoint.y) {
-      SoundTools.playDeep();
+      SoundTools.playDeep(); // 播放禁止移动音效
       return;
     }
 
-    bool isMoved = false;
+    // 如果点击的是空块自己，直接返回
+    if (tapPoint == nullPoint) return;
 
-    // 逻辑：从靠近空块的位置开始，依次将方块向空块方向移动
-    // 情况1：同列移动 (x相同)
+    // 3. 收集所有需要移动的方块
+    // 我们需要从靠近空块的那一端开始查找，直到点击的位置
+    List<SquareModel> movingSquares = [];
+
     if (tapPoint.x == nullPoint.x) {
-      // 步长：如果点击点在空块下方(y大)，则方块向上移(-1)；反之向下移(+1)
-      // 但我们需要遍历中间的格子。
-      // 更简单的思路：从 nullPoint 的下一个格子开始，一直遍历到 tapPoint
-
+      // --- 同列移动 (Y轴变化) ---
+      // 判断移动方向：如果点击点在空块下方(y大)，方块要向上移；反之向下
       int step = (tapPoint.y > nullPoint.y) ? 1 : -1;
+
+      // 从空块的下一个位置开始，一直遍历到点击的位置
       int currentY = nullPoint.y + step;
-
-      // 循环直到包含点击的点
       while ((step > 0 && currentY <= tapPoint.y) || (step < 0 && currentY >= tapPoint.y)) {
-        final point = Point(tapPoint.x, currentY);
-        final id = getLocationIDByPoint(point);
-
-        // 获取当前位置的方块
+        final id = getLocationIDByPoint(Point(tapPoint.x, currentY));
         final s = gridMap[id];
-        if (s != null && !s.isNullSquare) {
-          // 将其移动到前一个位置 (即 currentY - step)
-          final targetLoc = getLocationIDByPoint(Point(tapPoint.x, currentY - step));
-          s.locationID = targetLoc;
-          s.squareWidgetState.value = SquareWidgetState.move;
-          isMoved = true;
-        }
+        if (s != null && !s.isNullSquare) movingSquares.add(s);
         currentY += step;
       }
-    }
-    // 情况2：同行移动 (y相同)
-    else if (tapPoint.y == nullPoint.y) {
+    } else {
+      // --- 同行移动 (X轴变化) ---
       int step = (tapPoint.x > nullPoint.x) ? 1 : -1;
+
       int currentX = nullPoint.x + step;
-
       while ((step > 0 && currentX <= tapPoint.x) || (step < 0 && currentX >= tapPoint.x)) {
-        final point = Point(currentX, tapPoint.y);
-        final id = getLocationIDByPoint(point);
-
+        final id = getLocationIDByPoint(Point(currentX, tapPoint.y));
         final s = gridMap[id];
-        if (s != null && !s.isNullSquare) {
-          final targetLoc = getLocationIDByPoint(Point(currentX - step, tapPoint.y));
-          s.locationID = targetLoc;
-          s.squareWidgetState.value = SquareWidgetState.move;
-          isMoved = true;
-        }
+        if (s != null && !s.isNullSquare) movingSquares.add(s);
         currentX += step;
       }
     }
 
-    if (isMoved) {
-      // 这一步很重要：移动完成后，原来的 tapPoint 变成了新的空块位置
-      // 我们需要更新 nullSquareModel 的位置数据，确保下次点击逻辑正确
-      // 注意：locationID setter 内部通常会更新 gridMap[newLoc] = this
-      // 我们需要手动把 nullModel 放到点击的位置上
+    // 4. 执行移动
+    if (movingSquares.isNotEmpty) {
+      for (var s in movingSquares) {
+        // A. 视觉状态：立即设置为移动状态 (显示高亮/阴影等)
+        s.squareWidgetState.value = SquareWidgetState.move;
+
+        // B. 数据状态：计算新位置 (向空块方向移动一格)
+        // 简单算法：直接交换到前一个方块(或空块)留下的位置
+        // 但最简单的数学逻辑是：根据它和空块的相对位置，坐标 +/- 1
+        Point<int> p = s.locationPoint;
+        Point<int> newP;
+
+        if (p.x == nullPoint.x) {
+          // 同列，y 向空块方向靠近
+          newP = Point(p.x, p.y + (p.y > nullPoint.y ? -1 : 1));
+        } else {
+          // 同行，x 向空块方向靠近
+          newP = Point(p.x + (p.x > nullPoint.x ? -1 : 1), p.y);
+        }
+
+        // 更新 ID 会触发 notifyListeners -> AnimatedPositioned 动画开始
+        s.locationID = getLocationIDByPoint(newP);
+      }
+
+      // C. 更新空块位置
+      // 空块瞬移到点击的位置 (逻辑上交换)
       final tapLocID = getLocationIDByPoint(tapPoint);
       nullSquareModel.updateLocationIDWithoutNotify(tapLocID);
 
       SoundTools.playPop2();
+
+      // D.  动画结束后重置状态
+      Future.delayed(const Duration(milliseconds: 240), () {
+        for (var s in movingSquares) {
+          // 逻辑分支：
+          // 1. 如果开启了 OK 显示，并且方块已归位 -> 设为 OK
+          if (enableShowOk && s.isOk) {
+            s.squareWidgetState.value = SquareWidgetState.ok;
+          }
+          // 2. 否则 -> 设为默认 Def
+          else {
+            s.squareWidgetState.value = SquareWidgetState.def;
+          }
+        }
+      });
+
+      // 5. 检查是否通关
       if (isCompleted()) {
         onCompletedCallback?.call();
       }
     }
+  }
+
+  void refresh() {
+    notifyListeners();
   }
 }
