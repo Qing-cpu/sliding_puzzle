@@ -191,7 +191,6 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
     // 注意：ColorTween 可能会有些重，但在小网格中还可以接受
     return TweenAnimationBuilder<Color?>(
       duration: const Duration(seconds: 1),
-      onEnd: onAnimatorEnd,
       tween: ColorTween(begin: const Color(0xffffffff), end: _colors[levelCount % _colors.length]),
       builder: (context, color, child) => Container(color: color, alignment: Alignment.center, child: child),
       child: _buildText(id),
