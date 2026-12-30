@@ -1,8 +1,6 @@
-import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:games_services/games_services.dart' as gs;
 import 'package:sliding_puzzle/cus_widget/cus_widget.dart';
 import 'package:sliding_puzzle/cus_widget/float_widget.dart';
 import 'package:sliding_puzzle/pages/copyright_notice_page.dart';
@@ -63,18 +61,6 @@ class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
 
   void _startSpeedModel1() {
     Navigator.of(context).push(MaterialPageRoute(builder: (context) => SpeedModelPage()));
-  }
-  Future<bool> isSignedIn() async {
-    return await gs.GamesServices.isSignedIn;
-  }
-  void _leaderboardWidget() {
-    if(Platform.isAndroid){
-      // 检查是否已登录
-      isSignedIn().then(print);
-      gs.Leaderboards.showLeaderboards();
-    }else{
-      gs.Leaderboards.showLeaderboards();
-    }
   }
 
   void _skyLadder() async {
@@ -237,20 +223,6 @@ class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
                                       radius: Radius.circular(32),
                                       sColor: Colors.pink,
                                     ),
-                                  ),
-                                ),
-                                sizedBoxH,
-                                animatedContainer(
-                                  width: width,
-                                  height: height,
-                                  child: AButton(
-                                    onTap: () => _leaderboardWidget(),
-                                    sColor: Color(0xFFFFFFFF),
-                                    width: width,
-                                    fontSize: fontSize,
-                                    fontColor: Color(0xFC00F462),
-                                    text: AppLocalizations.of(context)!.leaderboard,
-                                    radius: Radius.circular(32),
                                   ),
                                 ),
                                 sizedBoxH,

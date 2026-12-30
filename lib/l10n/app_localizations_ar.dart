@@ -9,8 +9,6 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get leaderboard => 'لوحة المتصدرين';
-
   @override
   String get racing => 'سباق';
 
@@ -57,8 +55,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get new_record => 'رقم قياسي جديد';
 
   @override
-  String get score => 'نقاط';
-
   @override
   String get result => 'نتيجة';
 

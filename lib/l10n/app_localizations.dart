@@ -114,12 +114,6 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
-  /// No description provided for @leaderboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Leaderboard'**
-  String get leaderboard;
-
   /// No description provided for @racing.
   ///
   /// In en, this message translates to:
@@ -209,12 +203,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New Record'**
   String get new_record;
-
-  /// No description provided for @score.
-  ///
-  /// In en, this message translates to:
-  /// **'Score'**
-  String get score;
 
   /// No description provided for @result.
   ///

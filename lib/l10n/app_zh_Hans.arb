@@ -1,5 +1,4 @@
 {
-  "leaderboard": "排行榜",
   "racing": "竞速",
   "normal": "普通",
   "casual": "休闲",
@@ -15,7 +14,6 @@
   "game_over": "游戏结束",
   "record": "记录",
   "new_record": "新纪录",
-  "score": "分数",
   "result": "成绩",
   "ladder": "天梯",
   "collected_treasures": "搜集的宝物",

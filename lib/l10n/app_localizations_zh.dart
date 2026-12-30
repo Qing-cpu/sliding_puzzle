@@ -9,8 +9,6 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get leaderboard => '排行榜';
-
   @override
   String get racing => '競速';
 
@@ -57,8 +55,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get new_record => '新紀錄';
 
   @override
-  String get score => '分數';
-
   @override
   String get result => '成績';
 
@@ -134,8 +130,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   AppLocalizationsZhHans() : super('zh_Hans');
 
   @override
-  String get leaderboard => '排行榜';
-
   @override
   String get racing => '竞速';
 
@@ -182,8 +176,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get new_record => '新纪录';
 
   @override
-  String get score => '分数';
-
   @override
   String get result => '成绩';
 
@@ -259,8 +251,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
-  String get leaderboard => '排行榜';
-
   @override
   String get racing => '競速';
 
@@ -307,8 +297,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get new_record => '新紀錄';
 
   @override
-  String get score => '分數';
-
   @override
   String get result => '成績';
 

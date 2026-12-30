@@ -2,11 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:games_services/games_services.dart' as gs;
 import 'package:sliding_puzzle/cus_widget/cus_widget.dart';
 import 'package:sliding_puzzle/tools/db_tools/db_tools.dart';
-
-import '../../tools/game_achievements.dart';
 
 class SkyLadderPage extends StatefulWidget {
   const SkyLadderPage({super.key, required this.skyLadderCount});
@@ -29,16 +26,6 @@ class _SkyLadderPageState extends State<SkyLadderPage> with SingleTickerProvider
   void _onCompletedCallback() {
     _controller.nextPage(duration: Duration(milliseconds: 500), curve: Curves.easeInOut);
     setState(() {
-      () async {
-        await gs.Leaderboards.submitScore(
-          score: gs.Score(
-            androidLeaderboardID: 'CgkI6bD4m_odEAIQAQ',
-            iOSLeaderboardID: 'sky_ladder',
-            value: skyLadderCount,
-          ),
-        );
-        GameAchievements.skyLeaderboardAchievements(skyLadderCount);
-      }();
       skyLadderCount++;
     });
     DBTools.setSkyLadderCount(skyLadderCount);
@@ -177,9 +164,9 @@ class _SkyLadderPageState extends State<SkyLadderPage> with SingleTickerProvider
                               icon: Icon(Icons.arrow_back),
                               color: Colors.white38,
                             ),
-                            Score(
-                              score: skyLadderCount,
-                              textStyle: TextStyle(
+                            Text(
+                              '$skyLadderCount',
+                              style: TextStyle(
                                 color: Color(0xCBFFFFFF),
                                 fontSize: 60,
                                 shadows: [

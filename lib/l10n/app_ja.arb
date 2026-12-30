@@ -1,5 +1,4 @@
 {
-  "leaderboard": "ランキング",
   "racing": "レース",
   "normal": "ノーマル",
   "casual": "カジュアル",
@@ -15,7 +14,6 @@
   "game_over": "ゲームオーバー",
   "record": "記録",
   "new_record": "新記録",
-  "score": "スコア",
   "result": "成績",
   "ladder": "ラダー",
   "collected_treasures": "集めた宝物",

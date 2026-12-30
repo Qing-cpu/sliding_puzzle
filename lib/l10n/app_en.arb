@@ -1,5 +1,4 @@
 {
-  "leaderboard": "Leaderboard",
   "racing": "Racing",
   "normal": "Normal",
   "casual": "Casual",
@@ -15,7 +14,6 @@
   "game_over": "Game Over",
   "record": "Record",
   "new_record": "New Record",
-  "score": "Score",
   "result": "Result",
   "ladder": "Ladder",
   "collected_treasures": "Collected Treasures",

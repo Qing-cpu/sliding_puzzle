@@ -18,7 +18,6 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
-  games_services: ^4.1.0
   flutter_launcher_icons: ^0.14.3
   window_size: ^0.1.0
 

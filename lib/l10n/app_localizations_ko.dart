@@ -9,8 +9,6 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get leaderboard => '리더보드';
-
   @override
   String get racing => '레이싱';
 
@@ -57,8 +55,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get new_record => '새로운 기록';
 
   @override
-  String get score => '점수';
-
   @override
   String get result => '결과';
 

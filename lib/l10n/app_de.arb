@@ -1,5 +1,4 @@
 {
-  "leaderboard": "Bestenliste",
   "racing": "Rennen",
   "normal": "Normal",
   "casual": "Casual",
@@ -15,7 +14,6 @@
   "game_over": "Spiel beendet",
   "record": "Rekord",
   "new_record": "Neuer Rekord",
-  "score": "Punktzahl",
   "result": "Ergebnis",
   "ladder": "Rangliste",
   "collected_treasures": "Gesammelte Schätze",

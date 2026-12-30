@@ -1,6 +1,4 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:games_services/games_services.dart';
 import 'package:sliding_puzzle/cus_widget/glass_card.dart';
 import 'package:sliding_puzzle/pages/start_page.dart';
 
@@ -29,23 +27,7 @@ class _InitPageState extends State<InitPage> {
 
   late final lodeImage = _initImage();
 
-  // 尝试登录 (可以在游戏启动时调用)
-  Future<void> signIn() async {
-    try {
-      await GamesServices.signIn();
-      // 登录成功，可以解锁成就、提交分数等
-    } catch (e) {
-      if (kDebugMode) {
-        print('Error signing in: $e');
-      }
-      // 处理登录失败或用户取消
-    }
-  }
-
-
-
   _initImage() async {
-    signIn();
     final maxLevelId = DBTools.maxLevelId;
     int index = 0;
     if (maxLevelId != -1) {

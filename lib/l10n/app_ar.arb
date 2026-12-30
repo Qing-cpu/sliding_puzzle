@@ -1,5 +1,4 @@
 {
-  "leaderboard": "لوحة المتصدرين",
   "racing": "سباق",
   "normal": "عادي",
   "casual": "عادي",
@@ -15,7 +14,6 @@
   "game_over": "انتهاء اللعبة",
   "record": "رقم قياسي",
   "new_record": "رقم قياسي جديد",
-  "score": "نقاط",
   "result": "نتيجة",
   "ladder": "سلم الترتيب",
   "collected_treasures": "كنوز تم جمعها",

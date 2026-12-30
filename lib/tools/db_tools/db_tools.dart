@@ -8,7 +8,6 @@ import 'level_data.dart';
 class DBTools {
   static dynamic _sharedPreferences;
   static const String _levelDataListKey = '_levelDataListKey';
-  static const String _speedModelScoreKey = '_speedModelScoreKey';
   static const String _skyLadderCount = '_skyLadderCount';
   static late final List<LevelData> _levelDataList;
   static int _maxLevelId = -1;
@@ -51,6 +50,7 @@ class DBTools {
       );
       _levelDataList = jsonStringListToLeveDataList(levelDataJsonStringList);
     }
+    await _sharedPreferences!.remove('_speedModelScoreKey');
   }
 
   static List<LevelData> jsonStringListToLeveDataList(List<String>? jsonString) {
@@ -93,12 +93,6 @@ class DBTools {
     final i = _levelDataList.indexWhere((e) => e.levelId == id);
     return i == -1 ? null : _levelDataList[i];
   }
-
-  // 设置 SpeedModel 成绩
-  static void setSpeedModelScore(int score) => sharedPreferences.setInt(_speedModelScoreKey, score);
-
-  // 获取 SpeedModel 成绩
-  static Future<int?> getSpeedModelScore() async => sharedPreferences.getInt(_speedModelScoreKey);
 
   // 设置 SkyLadder 层数
   static void setSkyLadderCount(int count) => sharedPreferences.setInt(_skyLadderCount, count);

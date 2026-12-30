@@ -5,14 +5,10 @@ import '/l10n/app_localizations.dart';
 class GameOverPage extends StatelessWidget {
   const GameOverPage({
     super.key,
-    this.oldScore,
-    required this.newScore,
     required this.playAgain,
     required this.exit,
   });
 
-  final int? oldScore;
-  final int newScore;
   final void Function() playAgain;
   final void Function() exit;
 
@@ -48,20 +44,7 @@ class GameOverPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Text(
-                  '${AppLocalizations.of(context)!.score}：$newScore',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 25, color:  Colors.red),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  oldScore == null || newScore > oldScore!
-                      ? AppLocalizations.of(context)!.new_record
-                      : '${AppLocalizations.of(context)!.record}：$oldScore',
-                  style: TextStyle(fontSize: 20, color: const Color(0xFF606060)),
-                ),
-                SizedBox(height:56),
+                const SizedBox(height: 32),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [

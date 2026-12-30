@@ -1,5 +1,4 @@
 {
-  "leaderboard": "Classement",
   "racing": "Course",
   "normal": "Normal",
   "casual": "Décontracté",
@@ -15,7 +14,6 @@
   "game_over": "Fin de partie",
   "record": "Record",
   "new_record": "Nouveau record",
-  "score": "Score",
   "result": "Résultat",
   "ladder": "Classement",
   "collected_treasures": "Trésors collectés",

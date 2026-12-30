@@ -1,5 +1,4 @@
 {
-  "leaderboard": "리더보드",
   "racing": "레이싱",
   "normal": "일반",
   "casual": "캐주얼",
@@ -15,7 +14,6 @@
   "game_over": "게임 오버",
   "record": "기록",
   "new_record": "새로운 기록",
-  "score": "점수",
   "result": "결과",
   "ladder": "래더",
   "collected_treasures": "수집한 보물",

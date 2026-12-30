@@ -1,13 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:games_services/games_services.dart' as gs;
 import 'package:sliding_puzzle/cus_widget/cus_widget.dart';
 import 'package:sliding_puzzle/cus_widget/glass_card.dart';
-import 'package:sliding_puzzle/tools/tools.dart';
 import 'package:sliding_puzzle/pages/speed_model/game_over_page.dart';
-
-import '../../tools/game_achievements.dart';
 
 class SpeedModelPage extends StatefulWidget {
   const SpeedModelPage({super.key});
@@ -18,10 +14,8 @@ class SpeedModelPage extends StatefulWidget {
 
 class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProviderStateMixin {
   int levelCount = 0;
-  int? oldScore;
   int mil = 23000;
   OverlayEntry? overlayEntry;
-  int score = 0;
 
   late final _timeProgressController = TimeProgressController(_onGameOver, vsync: this);
   late final _slidingPuzzleController = SlidingPuzzleController(
@@ -31,12 +25,6 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
     onCompletedCallback: _onCompletion,
     size: 3,
   );
-
-  @override
-  void initState() {
-    DBTools.getSpeedModelScore().then((v) => oldScore = v);
-    super.initState();
-  }
 
   @override
   void dispose() {
@@ -69,32 +57,17 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
     if (_timeProgressController.status == AnimationStatus.completed) {
       return;
     }
-    setState(() => score += (1230 * ++levelCount * (1 - _timeProgressController.value)).toInt());
+    setState(() => levelCount++);
     _next();
   }
 
   void _onGameOver() {
-    () async {
-      await gs.Leaderboards.submitScore(
-        score: gs.Score(
-          androidLeaderboardID: 'CgkI6bD4m_odEAIQAA',
-          iOSLeaderboardID: 'speed_model',
-          value: score,
-        ),
-      );
-      GameAchievements.speedLeaderboardAchievements(score.toDouble());
-    }();
-    if (score > (oldScore ?? 0)) {
-      DBTools.setSpeedModelScore(score);
-    }
     final overlay = Overlay.of(context);
     overlayEntry?.remove();
     overlayEntry = null;
     overlayEntry = OverlayEntry(
       builder:
           (BuildContext context) => GameOverPage(
-            newScore: score,
-            oldScore: oldScore,
             playAgain: () {
               overlayEntry?.remove();
               overlayEntry = null;
@@ -159,8 +132,6 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
     Color(0x3D6E6E6E),
     Color(0xFF000000),
   ];
-  late double fontSizeS = MediaQuery.of(context).size.width > 600 ? 84 : 42;
-
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: true,
@@ -224,21 +195,6 @@ class _SpeedModelPageState extends State<SpeedModelPage> with SingleTickerProvid
                                     ),
                                   ],
                                   size: 32,
-                                ),
-                              ),
-                              Score(
-                                score: score,
-                                textStyle: TextStyle(
-                                  fontSize: fontSizeS + levelCount * 2,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.pinkAccent.shade200,
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.black54,
-                                      offset: Offset(2, 4),
-                                      blurRadius: 10,
-                                    ),
-                                  ],
                                 ),
                               ),
                               Opacity(

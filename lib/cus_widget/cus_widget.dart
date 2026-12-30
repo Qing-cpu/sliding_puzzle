@@ -1,5 +1,4 @@
 export 'photo_frame.dart';
-export 'score.dart';
 export 'star_count.dart';
 export 'star_max_3.dart';
 export 'star_max_3_for_completion.dart';

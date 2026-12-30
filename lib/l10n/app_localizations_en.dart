@@ -9,8 +9,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get leaderboard => 'Leaderboard';
-
   @override
   String get racing => 'Racing';
 
@@ -57,8 +55,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get new_record => 'New Record';
 
   @override
-  String get score => 'Score';
-
   @override
   String get result => 'Result';
 

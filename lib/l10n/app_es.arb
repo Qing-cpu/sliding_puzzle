@@ -1,5 +1,4 @@
 {
-  "leaderboard": "Tabla de clasificación",
   "racing": "Carreras",
   "normal": "Normal",
   "casual": "Casual",
@@ -15,7 +14,6 @@
   "game_over": "Fin del juego",
   "record": "Récord",
   "new_record": "Nuevo récord",
-  "score": "Puntuación",
   "result": "Resultado",
   "ladder": "Clasificación",
   "collected_treasures": "Tesoros recolectados",
